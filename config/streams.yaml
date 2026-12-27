@@ -1,0 +1,50 @@
+# rtsp-vision-pipeline - stream + pipeline configuration
+# Streams come from the RTSP source farm (mediamtx on 127.0.0.1:8554).
+rtsp:
+  host: 127.0.0.1
+  port: 8554
+  transport: tcp
+frames:
+  width: 1280
+  height: 720
+  fps: 30
+streams:
+  - cam_01
+  - cam_02
+  - cam_03
+  - cam_04
+  - cam_05
+  - cam_06
+  - cam_07
+  - cam_08
+  - cam_09
+  - cam_10
+  - cam_11
+  - cam_12
+  - cam_13
+  - cam_14
+  - cam_15
+  - cam_16
+ring:
+  depth: 8              # per-stream bounded ring buffer
+  drop_policy: drop_oldest
+batch:
+  max_size: 16          # micro-batch ceiling
+  max_wait_ms: 15       # ...or 15 ms max wait, whichever comes first
+model:
+  path: models/yolov8n.onnx
+  input_size: 640
+  conf_thresh: 0.25
+  iou_thresh: 0.45
+  backend: onnxruntime-cpu
+ort:
+  intra_op_threads: 4
+  inter_op_threads: 1
+api:
+  host: 0.0.0.0
+  port: 8080
+recording:
+  out_dir: outputs
+  fps: 30
+  min_seconds: 60
+  max_seconds: 90

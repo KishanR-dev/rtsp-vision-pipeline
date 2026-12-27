@@ -1,0 +1,7 @@
+{
+  "path": "models/yolov8n.onnx",
+  "sha256": "0f4f70093158160ca24e4d4a5a19d711599189ebd976d2eb795ec63cf9c690a6",
+  "size_bytes": 12850964,
+  "source": "ultralytics YOLOv8n.pt official weights, exported via ultralytics export(format='onnx', imgsz=640)",
+  "license": "AGPL-3.0 (Ultralytics YOLOv8)"
+}

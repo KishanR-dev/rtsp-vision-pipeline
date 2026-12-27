@@ -1,0 +1,51 @@
+# ---------------------------------------------------------------------------
+# mediamtx config for the rtsp-vision-pipeline RTSP source farm.
+# Publishers: looping ffmpeg processes started by scripts/rtsp_farm.sh --up.
+# Consumers pull:  rtsp://<host>:8554/<path>   (TCP transport)
+# Paths published: cam_01..cam_08 (synthetic) + cam_10 (real CC BY 3.0).
+# ---------------------------------------------------------------------------
+logLevel: info
+logFile: ./logs/mediamtx.log
+
+# --- media interfaces / protocols ---
+rtspAddress: :8554
+rtspTransports: [udp, multicast, tcp]
+rtspsAddress: :8322
+rtmpAddress: :1935
+hlsAddress: :8888
+webrtcAddress: :8889
+srtAddress: :8890
+
+# --- auth: open on purpose (local test farm, no secrets) ---
+authMethod: internal
+
+# --- buffers (backpressure behaviour under slow consumers) ---
+udpReadBufferSize: 4194304
+udpWriteBufferSize: 4194304
+
+# --- timeouts: a stalled consumer drops the session, not the publisher ---
+readTimeout: 10s
+writeTimeout: 10s
+
+# --- path defaults: every path below auto-accepts a publisher ---
+pathDefaults:
+  record: no
+
+paths:
+  cam_01:
+  cam_02:
+  cam_03:
+  cam_04:
+  cam_05:
+  cam_06:
+  cam_07:
+  cam_08:
+  cam_10:
+  cam_09:
+  cam_11:
+  cam_12:
+  cam_13:
+  cam_14:
+  cam_15:
+  cam_16:
+  cam_17:

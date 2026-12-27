@@ -1,0 +1,45 @@
+{
+  "generated": "2026-12-24T00:56:59",
+  "host": "openmausbot-computer-01d5052c7cef00d9",
+  "python": "3.13.14",
+  "config": "config/streams.yaml",
+  "available_streams": [
+    "cam_01",
+    "cam_02",
+    "cam_03",
+    "cam_04",
+    "cam_05",
+    "cam_06",
+    "cam_07",
+    "cam_08",
+    "cam_09",
+    "cam_10",
+    "cam_11",
+    "cam_12",
+    "cam_13",
+    "cam_14",
+    "cam_15",
+    "cam_16"
+  ],
+  "note_30": "farm provides 16 streams; 30 not achievable on this farm",
+  "steps": [
+    {
+      "streams": 4,
+      "status": "ok",
+      "cmd": "-m src.main --config config/streams.yaml --streams cam_01,cam_02,cam_03,cam_04 --port 8080",
+      "warmup_s": 2.0,
+      "sample_s": 5.0,
+      "per_stream_fps": {},
+      "aggregate_fps_last": 0,
+      "aggregate_fps_avg_during_sample": 0.0,
+      "frames_decoded_delta": 111,
+      "frames_dropped_delta": 0,
+      "latency_p50_ms": 3500.0,
+      "latency_p95_ms": 4850.0,
+      "latency_p99_ms": 4970.0,
+      "inference_batches": 0,
+      "avg_batch_size": 5.78,
+      "process_cpu_percent_avg": 114.9
+    }
+  ]
+}

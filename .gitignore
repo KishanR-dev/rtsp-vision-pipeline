@@ -1,0 +1,23 @@
+# Python / Environments
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Logs & Outputs
+logs/
+outputs/
+*.log
+*.pid
+*.part
+
+# Certificates & Keys
+auto.crt
+auto.key
+
+# Binaries & Large Media / Weights
+bin/mediamtx
+media/raw/
+media/clips/*.mp4
+*.pt
+*.onnx
