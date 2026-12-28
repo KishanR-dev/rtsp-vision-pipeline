@@ -68,7 +68,7 @@ Build and run locally with Docker (starts internal `mediamtx` + synthetic `cam_0
 docker build -t rtsp-vision-pipeline .
 docker run -p 7860:7860 -e RTSP_STREAMS=cam_01,cam_02 rtsp-vision-pipeline
 ```
-- **Hugging Face Spaces (Docker SDK)**: set `sdk: docker` and `app_port: 7860` in the Space `README.md` frontmatter. Free 2-vCPU tier comfortably demos `cam_01,cam_02`.
+- **Hugging Face Spaces (Docker SDK)**: set `sdk: docker` and `app_port: 7860` in the Space `README.md` frontmatter (requires HF PRO for Docker Spaces on `cpu-basic`; 2 vCPU comfortably demos `cam_01,cam_02`).
 - **Render (Docker Web Service)**: deploy with `PORT` provided by Render (Starter+ tier recommended; 512 MB free tier is tight for ONNX + OpenCV + ffmpeg + MediaMTX).
 
 ## Notes & Licensing
