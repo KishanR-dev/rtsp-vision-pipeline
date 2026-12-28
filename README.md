@@ -3,6 +3,10 @@
 Reproducible multi-stream RTSP + batched YOLOv8n ONNX (CPU) inference pipeline
 with measured throughput, bounded backpressure, and documented failure modes.
 
+https://github.com/user-attachments/assets/1e6436c2-8cdc-43d7-a6ea-ab9981ff0bcf
+
+
+
 ## Layout
   config/streams.yaml         stream list (cam_01..cam_16), ring depth 8, drop-oldest,
                               batch 16 / 15 ms, model + ORT settings, API on :8080
