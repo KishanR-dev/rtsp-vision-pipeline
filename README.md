@@ -72,6 +72,7 @@ docker run -p 7860:7860 -e RTSP_STREAMS=cam_01,cam_02 rtsp-vision-pipeline
 - **Render (Docker Web Service)**: deploy with `PORT` provided by Render (Starter+ tier recommended; 512 MB free tier is tight for ONNX + OpenCV + ffmpeg + MediaMTX).
 
 ## Notes & Licensing
+- **License**: Released under **GNU AGPL-3.0** ([LICENSE](LICENSE)), matching Ultralytics YOLOv8n (`models/README.md`).
 - **CPU-only ONNX Runtime**: `TensorRTBackend` logs an explicit fallback to ONNX Runtime CPU (`inference_backend=0.0`, `gpu_util=0.0`).
 - **Backpressure**: per-stream bounded ring (depth 8, strict drop-oldest, per-stream counter); batcher pending queue overflow drops with logging + `batcher_dropped_total` and surfaces occupancy on `backpressure`.
-- **Model & Footage Licenses**: `ultralytics` / exported `yolov8n.onnx` weights are **AGPL-3.0** (`models/README.md`). Sample rail footage (`cam_10`) is **CC BY 3.0** (`docs/footage_licenses.md`); synthetic streams (`cam_01..cam_09`, `cam_11..cam_16`) are generated locally via `ffmpeg`.
+- **Footage Licenses**: Sample rail footage (`cam_10`) is **CC BY 3.0** (`docs/footage_licenses.md`); synthetic streams (`cam_01..cam_09`, `cam_11..cam_16`) are generated locally via `ffmpeg`.
