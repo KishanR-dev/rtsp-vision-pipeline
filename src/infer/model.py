@@ -57,14 +57,15 @@ class YoloOnnx:
         resized = cv2.resize(frame, (nw, nh), interpolation=cv2.INTER_LINEAR)
         canvas = np.full((self.input_size, self.input_size, 3), 114, dtype=np.uint8)
         canvas[pad_t:pad_t + nh, pad_l:pad_l + nw] = resized
-        x = np.transpose(canvas.astype(np.float32) / 255.0, (2, 0, 1))
+        rgb = cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB)
+        x = np.transpose(rgb.astype(np.float32) / 255.0, (2, 0, 1))
         return x, scale, pad_l, pad_t
 
     def _postprocess_one(self, raw, scale, pad_l, pad_t, shape):
-        # raw: (84, 8400) -> (8400, 84): cols 0:4 are DECODED xyxy @640 input px, 4:84 sigmoid class probs
+        # raw: (84, 8400) -> (8400, 84): cols 0:4 are cx, cy, w, h @640 input px, 4:84 class probs
         if raw.ndim == 2 and raw.shape[0] == 84:
             raw = raw.T
-        xyxy = raw[:, :4].astype(np.float32)
+        cxcywh = raw[:, :4].astype(np.float32)
         cls = raw[:, 4:]
         conf = cls.max(axis=1)
         cls_id = cls.argmax(axis=1)
@@ -73,18 +74,23 @@ class YoloOnnx:
         if idx.size == 0:
             return []
         idx = idx[np.argsort(conf[idx])[::-1]][:300]          # top-K before NMS
-        b = xyxy[idx]
+        b = cxcywh[idx]
+        # Convert (cx, cy, w, h) -> (x1, y1, w, h) for cv2.dnn.NMSBoxes and (x1, y1, x2, y2) for output
+        x1 = b[:, 0] - b[:, 2] * 0.5
+        y1 = b[:, 1] - b[:, 3] * 0.5
+        xywh = np.stack([x1, y1, b[:, 2], b[:, 3]], axis=1)
         scores = conf[idx]
-        res = cv2.dnn.NMSBoxes((b / self.input_size).astype(np.float32).reshape(-1, 4).tolist(),
+        res = cv2.dnn.NMSBoxes(xywh.astype(np.float32).tolist(),
                                scores.astype(np.float32).tolist(), self.conf, self.iou, top_k=200)
-        kept = np.zeros(0, int) if isinstance(res, tuple) else res.astype(int)
+        kept = np.zeros(0, int) if isinstance(res, tuple) else np.asarray(res, dtype=int).reshape(-1)
         H, W = shape
         out = []
         for k in kept:
-            ox1 = int(np.clip((b[k, 0] - pad_l) / scale, 0, W - 1))
-            oy1 = int(np.clip((b[k, 1] - pad_t) / scale, 0, H - 1))
-            ox2 = int(np.clip((b[k, 2] - pad_l) / scale, 0, W - 1))
-            oy2 = int(np.clip((b[k, 3] - pad_t) / scale, 0, H - 1))
+            bx1, by1, bw, bh = xywh[k]
+            ox1 = int(np.clip((bx1 - pad_l) / scale, 0, W - 1))
+            oy1 = int(np.clip((by1 - pad_t) / scale, 0, H - 1))
+            ox2 = int(np.clip((bx1 + bw - pad_l) / scale, 0, W - 1))
+            oy2 = int(np.clip((by1 + bh - pad_t) / scale, 0, H - 1))
             if ox2 > ox1 and oy2 > oy1:
                 out.append((ox1, oy1, ox2, oy2, float(scores[k]), int(cls_id[idx[k]])))
         return out

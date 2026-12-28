@@ -38,3 +38,24 @@ def test_tensorrt_backend_callable_batch():
     assert backend._loaded is True
     assert len(dets_list) == 2
     assert t1 >= t0
+
+
+def test_yolo_postprocess_cxcywh():
+    """Verify YOLOv8 raw head (84, 8400) cxcywh decoding maps back to 720p xyxy."""
+    from src.infer.model import YoloOnnx
+    yolo = object.__new__(YoloOnnx)
+    yolo.input_size = 640
+    yolo.conf = 0.25
+    yolo.iou = 0.45
+
+    raw = np.zeros((84, 8400), dtype=np.float32)
+    # Anchor 0: centered at (320, 320), size (200, 100), class 5 ('bus') score 0.9
+    raw[0:4, 0] = [320.0, 320.0, 200.0, 100.0]
+    raw[4 + 5, 0] = 0.9
+    # 1280x720 -> scale = 0.5, pad_l = 0, pad_t = 140
+    dets = yolo._postprocess_one(raw, scale=0.5, pad_l=0, pad_t=140, shape=(720, 1280))
+    assert len(dets) == 1
+    x1, y1, x2, y2, conf, cls_id = dets[0]
+    assert cls_id == 5
+    assert conf > 0.89
+    assert (x1, y1, x2, y2) == (440, 260, 840, 460)

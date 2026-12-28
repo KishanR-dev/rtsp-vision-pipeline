@@ -1,0 +1,14 @@
+.git/
+.venv/
+.env
+.env.*
+__pycache__/
+.pytest_cache/
+*.pyc
+logs/
+outputs/
+bin/
+media/raw/
+media/clips/
+*.pt
+*.onnx
