@@ -1,5 +1,7 @@
 # rtsp-vision-pipeline
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/KishanR-dev/rtsp-vision-pipeline/blob/main/notebooks/colab_demo.ipynb)
+
 Reproducible multi-stream RTSP + batched YOLOv8n ONNX (CPU) inference pipeline
 with measured throughput, bounded backpressure, and documented failure modes.
 
