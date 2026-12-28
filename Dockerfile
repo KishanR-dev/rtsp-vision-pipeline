@@ -32,8 +32,8 @@ RUN mkdir -p bin logs outputs media/clips && \
 COPY . .
 RUN chmod +x scripts/docker_entrypoint.sh scripts/gen_clips.sh scripts/rtsp_farm.sh
 
-# Export YOLOv8n ONNX at build time and clean up the source .pt weight
-RUN python scripts/export_model.py && rm -f yolov8n.pt
+# Export YOLOv8n ONNX at build time and clean up intermediate weights
+RUN python scripts/export_model.py && rm -f yolov8n.pt yolov8n.onnx
 
 # Pre-generate synthetic cam_01, cam_02 clips so container startup is fast
 RUN for cam in cam_01 cam_02; do \
@@ -43,7 +43,8 @@ RUN for cam in cam_01 cam_02; do \
         -c:v libx264 -preset veryfast -tune fastdecode -profile:v baseline -level 4.1 \
         -g 60 -keyint_min 30 -sc_threshold 0 -pix_fmt yuv420p -an -movflags +faststart -t 20 \
         "media/clips/${cam}.mp4"; \
-    done
+    done && \
+    chmod -R a+rwX /app/logs /app/outputs /app/media
 
 EXPOSE 7860
 CMD ["bash", "scripts/docker_entrypoint.sh"]
