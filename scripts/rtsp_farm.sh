@@ -31,10 +31,16 @@ up() {
   [ $missing -eq 1 ] && { echo 'clips missing; run: bash scripts/gen_clips.sh'; exit 1; }
   echo '== start mediamtx =='
   if [ -n "$(mediamtx_pid)" ]; then echo '  mediamtx already running pid '$(mediamtx_pid); else
-    "$MED" "$CFG" >/dev/null 2>&1 &
+    "$MED" "$CFG" >"$ROOT/logs/mediamtx.stdout.log" 2>&1 &
     echo "  mediamtx pid $!"
   fi
-  wait_port && echo '  rtsp listening on :8554' || { echo '  ERROR: rtsp port not open'; exit 1; }
+  if wait_port; then
+    echo '  rtsp listening on :8554'
+  else
+    echo '  ERROR: rtsp port not open'
+    tail -n 30 "$ROOT/logs/mediamtx.stdout.log" 2>/dev/null || true
+    exit 1
+  fi
   echo '== start ffmpeg loop publishers =='
   : > "$PIDS"
   for cam in "${ORDER[@]}"; do
