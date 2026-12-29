@@ -95,7 +95,7 @@ th:first-child,td:first-child{text-align:left}
 <script>
 async function tick(){try{const r=await fetch('/api/streams');const j=await r.json();
 const b=document.querySelector('#t tbody');
-b.innerHTML=Object.entries(j).map(([c,s])=>
+b.innerHTML=Object.entries(j).filter(([c])=>!c.startsWith('_')).map(([c,s])=>
  '<tr><td>'+c+'</td><td>'+s.fps.toFixed(1)+'</td><td>'+s.decoded+'</td><td>'+s.dropped+'</td><td>'+s.latency_ms_last.toFixed(0)+'</td><td>'+s.dets+'</td><td>'+s.reconnects+'</td></tr>').join('');
 }catch(e){}}
 setInterval(tick,2000);tick();
