@@ -19,9 +19,9 @@ srtAddress: :8890
 # --- auth: open on purpose (local test farm, no secrets) ---
 authMethod: internal
 
-# --- buffers (backpressure behaviour under slow consumers) ---
-udpReadBufferSize: 4194304
-udpWriteBufferSize: 4194304
+# --- buffers (0 = use OS default so unprivileged containers/Colab don't hit rmem_max) ---
+udpReadBufferSize: 0
+udpWriteBufferSize: 0
 
 # --- timeouts: a stalled consumer drops the session, not the publisher ---
 readTimeout: 10s
