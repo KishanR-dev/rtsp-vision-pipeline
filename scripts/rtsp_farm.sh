@@ -72,7 +72,7 @@ probe() {
   local cam
   echo 'stream | codec | WxH | fps'
   for cam in "${ORDER[@]}"; do
-    readr=$(ffprobe -v error -rw_timeout 8000000 -protocol_whitelist "rtsp,file,pipe,udp,tcp" \
+    readr=$(ffprobe -v error -rw_timeout 8000000 -protocol_whitelist "rtsp,rtp,file,pipe,udp,tcp" \
       -i "rtsp://$HOST:$PORT/$cam" \
       -show_entries stream=codec_name,width,height,avg_frame_rate \
       -select_streams v:0 -of csv=p=0 2>/dev/null | head -1)
